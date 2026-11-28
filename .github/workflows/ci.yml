@@ -26,3 +26,5 @@ jobs:
         run: python3 tests/database-credential.py
       - name: Phone agent event bridge
         run: python3 tests/phone-agent-runtime.py
+      - name: Inbound DID national/E.164 match
+        run: python3 tests/inbound-did-match.py
