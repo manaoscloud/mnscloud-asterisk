@@ -3,9 +3,9 @@
   "repository": "manaoscloud/mnscloud-asterisk",
   "channels": {
     "stable": {
-      "version": "0.1.35",
-      "ref": "v0.1.35",
-      "releasedAt": "2026-10-26T04:45:15Z",
+      "version": "0.1.38",
+      "ref": "v0.1.38",
+      "releasedAt": "2026-11-28T23:59:52Z",
       "minimumVersion": "0.1.0"
     }
   }
