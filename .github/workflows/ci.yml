@@ -28,3 +28,5 @@ jobs:
         run: python3 tests/phone-agent-runtime.py
       - name: Inbound DID national/E.164 match
         run: python3 tests/inbound-did-match.py
+      - name: Call-forward dialplan contract
+        run: python3 tests/call-forward-dialplan.py
