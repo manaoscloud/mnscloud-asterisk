@@ -161,6 +161,18 @@ Regras obrigatórias:
   `CHANUNAVAIL` vira `Hangup(20)`, `NOANSWER` vira `Hangup(19)`, `BUSY` vira `Hangup(17)` e
   `CONGESTION` vira `Hangup(34)`. Assim, um ramal sem contato PJSIP registrado não fica em ringback
   vazio quando não há voicemail, encaminhamento ou outro fallback configurado.
+- O encaminhamento por ramal é lido por `ODBC_AST_CALL_FORWARD` na view
+  `AsteriskRealtimeCallForward`. DND tem precedência sobre encaminhamento sempre, ocupado e não
+  atendimento; follow-me usa até cinco pernas ordenadas. `__MNS_FORWARD_HOPS` é herdado para que
+  uma chamada encaminhada não aplique novamente a política do ramal de destino.
+- A política é aplicada no contexto comum `mnscloud-forward`, tanto para chamadas autenticadas como
+  para chamadas de trunk que resolvem diretamente para um endpoint PJSIP. A consulta usa apenas o
+  `AsteriskEndpoint.id` do destino e retorna `dnd|always_target|always_type|busy_target|busy_type|
+  no_answer_target|no_answer_type|no_answer_seconds|follow_me|followme_targets`; a lista de follow-me
+  usa vírgulas entre pernas e `:` entre os campos da perna. Encaminhamentos externos resolvem a saída
+  com `PJSIP/<endpoint>-forward`, de modo que as regras de saída pertencem ao ramal que possui a
+  política; o número original de `CALLERID(num)` é preservado, salvo quando a rota de saída existente
+  aplicar seu comportamento normal de CID do ramal.
 - Para chamadas de saída, a API resolve o tronco principal e os troncos de fallback ordenados da
   regra de plano de discagem. O Asterisk tenta cada tronco sequencialmente e não mantém listas de
   roteamento locais.
